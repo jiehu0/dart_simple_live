@@ -39,10 +39,14 @@ jobs:
           cd simple_live_app
           flutter_distributor package --platform macos --targets dmg,zip --skip-clean
 
+      - name: Name release packages
+        id: packages
+        shell: bash
+        run: bash .github/scripts/name-packages.sh macOS
+
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: macos
-          path: |
-            simple_live_app/build/dist/*/*.dmg
-            simple_live_app/build/dist/*/*.zip
+          name: ${{ steps.packages.outputs.name }}
+          path: simple_live_app/build/packages/macOS/
+          if-no-files-found: error

@@ -33,10 +33,14 @@ jobs:
           cd simple_live_app
           flutter_distributor package --platform windows --targets msix,zip --skip-clean
 
+      - name: Name release packages
+        id: packages
+        shell: bash
+        run: bash .github/scripts/name-packages.sh Windows
+
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: windows
-          path: |
-            simple_live_app/build/dist/*/*.msix
-            simple_live_app/build/dist/*/*.zip
+          name: ${{ steps.packages.outputs.name }}
+          path: simple_live_app/build/packages/Windows/
+          if-no-files-found: error
